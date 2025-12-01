@@ -1,0 +1,325 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Result | ARTHANA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ---- Body & Background ---- */
+    body {
+      background: url("{% static 'images/2.jpg' %}") no-repeat center center/cover;
+      font-family: 'Poppins', sans-serif;
+      padding: 3rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* ---- Glassmorphic Container ---- */
+    .result-container {
+      max-width: 900px;
+      width: 100%;
+      padding: 2.5rem;
+      border-radius: 25px;
+      background: rgba(30, 30, 30, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      animation: fadeInUp 1s ease forwards;
+      color: #000000;
+    }
+
+    /* ---- Titles ---- */
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      color: #ff6b6b;
+      text-align: center;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.5);
+    }
+
+    h4 {
+      margin-top: 1.5rem;
+      color: #ffd166;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    p.lead {
+      font-size: 1.25rem;
+      line-height: 1.7;
+      color: #e0e0e0;
+      margin-bottom: 1rem;
+    }
+
+    /* ---- Lists ---- */
+    ul {
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+    }
+
+    ul li {
+      margin-bottom: 0.6rem;
+      position: relative;
+      padding-left: 1.5rem;
+      color: #ddd;
+    }
+
+    ul li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: #ff6b6b;
+      font-weight: bold;
+    }
+
+    /* ---- Trailer Section ---- */
+    .smooth-trailer {
+      margin-top: 2.5rem;
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 5px solid #ff6b6b;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(2, 2, 2, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+    }
+
+    .smooth-trailer:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    }
+
+    /* Trailer section text */
+.smooth-trailer p {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #281717; /* brighter white for contrast */
+  text-shadow: 0 1px 3px rgba(0,0,0,0.7); /* subtle glow */
+  margin-bottom: 1rem;
+transition: all 0.3s ease; /* smooth hover */
+}
+
+/* Highlight strong parts */
+.smooth-trailer p strong {
+  color: #638e93; /* warm highlight (matches your theme) */
+  font-weight: 600;
+}
+
+
+    .ratio iframe {
+      border-radius: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      width: 100%;
+      height: 400px;
+    }
+
+    .ratio iframe:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 40px rgba(244, 239, 239, 0.4);
+    }
+
+    /* ---- Watch Button ---- */
+    .btn-watch {
+      font-size: 1.2rem;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #ff6b6b, #ff8e6b);
+      border: none;
+      color: #fff;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+      box-shadow: 0 6px 20px rgba(255,107,107,0.3);
+    }
+
+    .btn-watch:hover {
+      background: linear-gradient(135deg, #ff1a1a, #ff704d);
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(255,107,107,0.5);
+    }
+
+    /* ---- Animations ---- */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 768px) {
+      body { padding: 2rem 1rem; }
+      .result-container { padding: 1.8rem; border-radius: 18px; }
+      h2 { font-size: 2rem; margin-bottom: 1rem; }
+      h4 { font-size: 1.2rem; margin-top: 1rem; }
+      p.lead { font-size: 1.1rem; line-height: 1.6; }
+      .ratio iframe { height: 260px; }
+      .btn-watch { width: 100%; font-size: 1.05rem; padding: 0.8rem; }
+    }
+
+    @media (max-width: 480px) {
+      .result-container { padding: 1.2rem; border-radius: 15px; }
+      h2 { font-size: 1.6rem; }
+      h4 { font-size: 1rem; }
+      p.lead { font-size: 1rem; }
+      .ratio iframe { height: 200px; }
+      .btn-watch { font-size: 1rem; padding: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+{% load static %}
+
+<div class="container result-container">
+
+  <!-- 🎯 Thrill-Seeker Result -->
+  {% if result_type == 'thrill' %}
+    <h2>🔥 You're a Thrill-Seeker 🔥</h2>
+    <p class="lead">
+      You thrive on excitement and unpredictability. Psychologists call this a
+      <strong>high sensation-seeking trait</strong>.
+    </p>
+
+    <h4>✨ Strengths</h4>
+    <ul class="list-unstyled">
+      <li>Natural risk-takers, willing to explore the unknown.</li>
+      <li>Magnetic energy that inspires others to try new things.</li>
+      <li>Thrive in uncertainty, adapt quickly to surprises.</li>
+    </ul>
+
+    <h4>⚡ Challenges</h4>
+    <ul class="list-unstyled">
+      <li>Restlessness when life feels too routine.</li>
+      <li>Can overlook details in pursuit of excitement.</li>
+      <li>Impulsive choices may lead to unnecessary risks.</li>
+    </ul>
+
+    <h4>🌱 Growth Path</h4>
+    <ul class="list-unstyled">
+      <li>Channel thrill-seeking into creative or meaningful outlets.</li>
+      <li>Practice patience to balance your adventurous side.</li>
+      <li>Use suspenseful stories like <em>ARTHANA</em> as safe ways to feed your hunger for excitement.</li>
+    </ul>
+
+    <div class="smooth-trailer mt-4">
+      <p><strong>Since suspense fuels your mind, we've got just the thing.
+Your next adrenaline rush — delivered in cinematic form.</strong></p><p><strong>
+
+ARTHANA – A Suspense Thriller.</strong></p>
+<p><strong>Every clue pulls you deeper. Every moment counts.</strong></p>
+      <div class="ratio ratio-16x9 rounded shadow">
+        <iframe width="560" height="315"
+              src="https://www.youtube.com/embed/ZGGkdKLMtPw"
+              title="ARTHANA Trailer"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+        </iframe>
+      </div>
+      <a href="https://www.youtube.com/watch?v=ZGGkdKLMtPw" class="btn btn-watch">Watch on YouTube</a>
+    </div>
+
+  <!-- 😌 Comfort-Seeker Result -->
+  {% elif result_type == 'comfort' %}
+    <h2>😌 You're a Comfort Seeker 😌</h2>
+    <p class="lead">
+      You value stability and predictability. In psychology, this is linked to a
+      <strong>low openness to experience</strong>.
+    </p>
+
+    <h4>✨ Strengths</h4>
+    <ul class="list-unstyled">
+      <li>Dependable, grounded, and consistent in your choices.</li>
+      <li>Strong sense of loyalty and stability in relationships.</li>
+      <li>Great at building safe, nurturing environments.</li>
+    </ul>
+
+    <h4>⚡ Challenges</h4>
+    <ul class="list-unstyled">
+      <li>Fear of uncertainty may limit growth opportunities.</li>
+      <li>Resistance to change can cause missed experiences.</li>
+      <li>May struggle with spontaneity in unpredictable situations.</li>
+    </ul>
+
+    <h4>🌱 Growth Path</h4>
+    <ul class="list-unstyled">
+      <li>Experiment with small steps outside your comfort zone.</li>
+      <li>Use stories like <em>ARTHANA</em> to safely explore suspense and risk without real-world danger.</li>
+      <li>Balance stability with curiosity — try something new while holding on to what grounds you.</li>
+    </ul>
+
+    <div class="smooth-trailer mt-4">
+      <p><strong>You prefer safety, but stories are the safest way to explore fear.</strong></p><p><strong>
+We have just the thing to let you step outside your comfort zone… without ever leaving your seat.</strong></p><p><strong>
+
+ARTHANA – A Suspense Thriller. </strong></p><p><strong>When fear meets curiosity… The truth is the last thing you'll see coming.</strong></p>
+      <div class="ratio ratio-16x9 rounded shadow">
+        <iframe width="560" height="315"
+              src="https://www.youtube.com/embed/ZGGkdKLMtPw"
+              title="ARTHANA Trailer"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+        </iframe>
+            </div>
+      <a href="https://www.youtube.com/watch?v=ZGGkdKLMtPw" class="btn btn-watch">Watch on YouTube</a>
+    </div>
+
+  <!-- 🌍 Curious Explorer Result -->
+  {% else %}
+    <h2>🌍 You're a Curious Explorer 🌍</h2>
+    <p class="lead">
+      You balance curiosity with caution. Psychologists describe this as
+      <strong>adaptive exploration</strong>.
+    </p>
+
+    <h4>✨ Strengths</h4>
+    <ul class="list-unstyled">
+      <li>Flexible and versatile — can adapt to both novelty and routine.</li>
+      <li>Empathetic, able to see multiple perspectives.</li>
+      <li>Blend logic with creativity, making you a natural problem-solver.</li>
+    </ul>
+
+    <h4>⚡ Challenges</h4>
+    <ul class="list-unstyled">
+      <li>Sometimes caught between choices, leading to indecision.</li>
+      <li>Risk of not fully committing — always testing both sides.</li>
+      <li>May struggle with identity clarity in new situations.</li>
+    </ul>
+
+    <h4>🌱 Growth Path</h4>
+    <ul class="list-unstyled">
+      <li>Embrace your duality — it's your superpower.</li>
+      <li>Push boundaries when curiosity calls, but trust your instincts to stay safe.</li>
+      <li>Stories like <em>ARTHANA</em> are mirrors for you: a balance between suspense (thrill) and reflection (comfort).</li>
+    </ul>
+
+    <div class="smooth-trailer mt-4">
+      <p><strong>You see both sides curiosity and caution.</strong></p><p><strong>Your curiosity drives the journey. Your caution keeps you alive.</strong></p><p><strong>
+
+We have just the thing that mirrors your balance.</strong></p><p><strong> Watch how choices collide, truths unravel, and suspense reigns in a story where every step matters.</strong></p><p><strong>
+
+ARTHANA — A Suspense Thriller.</strong></p><p><strong> How far will you go to find the truth… without losing yourself?</strong></p>
+      <div class="ratio ratio-16x9 rounded shadow">
+        <iframe width="560" height="315"
+              src="https://www.youtube.com/embed/ZGGkdKLMtPw"
+              title="ARTHANA Trailer"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+        </iframe>
+      </div>
+      <a href="https://www.youtube.com/watch?v=ZGGkdKLMtPw" class="btn btn-watch">Watch on YouTube</a>
+    </div>
+
+  {% endif %}
+</div>
+
+</body>
+</html>
